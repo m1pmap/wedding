@@ -1715,3 +1715,7 @@
     left: 2vw;
   }
 }
+
+.hero__medallion {
+  opacity: 0.07;
+}

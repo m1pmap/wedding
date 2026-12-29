@@ -1,0 +1,332 @@
+/* ==== Лёгкое воздушное приветствие ==== */
+
+.site-shell .guest-intro {
+  padding: 24px;
+  background: radial-gradient(130% 100% at 50% 0%, #fffdf9 0%, #fbf3ec 48%, #f3e5dc 100%);
+  transition: opacity 900ms ease, visibility 900ms ease;
+}
+
+.site-shell .guest-intro::before,
+.site-shell .guest-intro::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.site-shell .guest-intro::before {
+  top: -10vmin;
+  right: -12vmin;
+  width: 52vmin;
+  height: 52vmin;
+  background: rgba(214, 176, 158, 0.35);
+  animation: guest-drift 14s ease-in-out infinite alternate;
+}
+
+.site-shell .guest-intro::after {
+  bottom: -12vmin;
+  left: -10vmin;
+  width: 46vmin;
+  height: 46vmin;
+  background: rgba(197, 181, 160, 0.3);
+  animation: guest-drift 17s ease-in-out infinite alternate-reverse;
+}
+
+/* Лепестки, медленно всплывающие снизу */
+
+.guest-greeting__petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.guest-greeting__petals i {
+  position: absolute;
+  bottom: -24px;
+  width: 10px;
+  height: 14px;
+  border-radius: 60% 40% 60% 40%;
+  background: rgba(190, 150, 130, 0.35);
+  animation-name: guest-petal-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.guest-greeting__petals i:nth-child(1) {
+  left: 12%;
+  animation-duration: 16s;
+}
+
+.guest-greeting__petals i:nth-child(2) {
+  left: 28%;
+  width: 7px;
+  height: 10px;
+  animation-duration: 20s;
+  animation-delay: 5s;
+}
+
+.guest-greeting__petals i:nth-child(3) {
+  left: 52%;
+  animation-duration: 18s;
+  animation-delay: 9s;
+}
+
+.guest-greeting__petals i:nth-child(4) {
+  left: 71%;
+  width: 8px;
+  height: 11px;
+  animation-duration: 22s;
+  animation-delay: 2s;
+}
+
+.guest-greeting__petals i:nth-child(5) {
+  left: 88%;
+  animation-duration: 15s;
+  animation-delay: 12s;
+}
+
+/* Текстовый блок */
+
+.guest-greeting {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  text-align: center;
+}
+
+.guest-greeting__eyebrow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(58, 48, 42, 0.55);
+  animation: guest-rise 900ms cubic-bezier(0.22, 0.7, 0.28, 1) 150ms both;
+}
+
+.guest-greeting__address {
+  margin: 26px 0 0;
+  font-family: var(--font-great);
+  font-size: clamp(44px, 9vw, 72px);
+  line-height: 1.1;
+  color: #4c4038;
+  animation: guest-rise 1000ms cubic-bezier(0.22, 0.7, 0.28, 1) 350ms both;
+}
+
+.guest-greeting__names {
+  margin: 8px 0 0;
+  font-family: var(--font-great);
+  font-size: clamp(44px, 9vw, 72px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #4c4038;
+  animation: guest-rise 1000ms cubic-bezier(0.22, 0.7, 0.28, 1) 550ms both;
+}
+
+.guest-greeting__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(320px, 72%);
+  margin: 28px auto 0;
+  color: rgba(76, 64, 56, 0.5);
+  animation: guest-rise 1000ms cubic-bezier(0.22, 0.7, 0.28, 1) 750ms both;
+}
+
+.guest-greeting__divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(76, 64, 56, 0.35), transparent);
+}
+
+.guest-greeting__invite {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.6vw, 20px);
+  font-style: italic;
+  color: rgba(76, 64, 56, 0.78);
+  animation: guest-rise 1000ms cubic-bezier(0.22, 0.7, 0.28, 1) 900ms both;
+}
+
+/* Парящая кнопка */
+
+.guest-greeting__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 46px;
+  padding: 16px 34px;
+  border: 1px solid rgba(76, 64, 56, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  color: #4c4038;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(96, 74, 60, 0.16);
+  transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  animation:
+    guest-rise 1000ms cubic-bezier(0.22, 0.7, 0.28, 1) 1150ms both,
+    guest-float 3.4s ease-in-out 2.4s infinite;
+}
+
+.guest-greeting__button:hover {
+  border-color: rgba(76, 64, 56, 0.55);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 42px rgba(96, 74, 60, 0.24);
+}
+
+.guest-greeting__button svg {
+  animation: guest-pulse 1.7s ease-in-out infinite;
+}
+
+/* Уход приветствия после нажатия */
+
+.site-shell .guest-intro.is-closing .guest-greeting {
+  animation: guest-leave 800ms ease both;
+}
+
+.site-shell .guest-intro.is-closing .guest-greeting__petals {
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+/* ==== Медленное нежное появление главного экрана ==== */
+
+.site-shell.site-shell--guest-intro-closing .hero__enter {
+  animation: guest-hero-enter 2.2s cubic-bezier(0.22, 0.7, 0.28, 1) both;
+  animation-delay: 0s;
+}
+
+.site-shell.site-shell--guest-intro-closing .hero__enter--2 {
+  animation-delay: 450ms;
+}
+
+.site-shell.site-shell--guest-intro-closing .hero__enter--3 {
+  animation-delay: 1050ms;
+}
+
+.site-shell.site-shell--guest-intro-closing .hero__enter--4 {
+  animation-delay: 1450ms;
+}
+
+.site-shell.site-shell--guest-intro-closing .hero__enter--5 {
+  animation-delay: 2100ms;
+}
+
+.site-shell.site-shell--guest-intro-done .hero__enter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@keyframes guest-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes guest-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.985);
+    filter: blur(5px);
+  }
+}
+
+@keyframes guest-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes guest-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes guest-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes guest-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4vmin, 3vmin, 0) scale(1.12);
+  }
+}
+
+@keyframes guest-petal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-105vh) rotate(320deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .guest-intro::before,
+  .site-shell .guest-intro::after,
+  .guest-greeting__eyebrow,
+  .guest-greeting__address,
+  .guest-greeting__names,
+  .guest-greeting__divider,
+  .guest-greeting__invite,
+  .guest-greeting__button,
+  .guest-greeting__button svg,
+  .guest-greeting__petals i {
+    animation: none;
+  }
+}
+
+
+.site-shell.site-shell--guest-intro-done .hero__medallion {
+  opacity: 0.34;
+}

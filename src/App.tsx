@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import {
   ArrowDown,
   Camera,
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { BotanicalBranch, FineDivider, LaceBand, LaceMedallion, MapSketch } from './components/Ornaments'
 import { SeatingChart } from './components/SeatingChart'
+import { GuestGreeting } from './components/GuestGreeting'
 import { contacts, dressColors, locations, wedding } from './data/wedding'
 import { useCountdown } from './hooks/useCountdown'
 import { useGuestInvitation } from './hooks/useGuestInvitation'
@@ -97,7 +98,7 @@ function App() {
   if (guestIntroState.key !== invitationKey) {
     setGuestIntroState({ key: invitationKey, visible: Boolean(invitation), closing: false, done: false })
   }
-  const guestIntroVisible = Boolean(invitation) && guestIntroState.visible && window.scrollY < 8
+  const guestIntroVisible = Boolean(invitation) && guestIntroState.visible
   const guestIntroClosing = guestIntroState.closing
   const guestIntroDone = guestIntroState.done
   const revealInvitation = useCallback(() => {
@@ -105,47 +106,8 @@ function App() {
     setGuestIntroState((current) => ({ ...current, closing: true }))
     window.setTimeout(() => {
       setGuestIntroState((current) => ({ ...current, visible: false, closing: false, done: true }))
-    }, 640)
+    }, 4600)
   }, [guestIntroClosing])
-  const introRef = useRef<HTMLDivElement | null>(null)
-  const touchStartY = useRef(0)
-
-  useEffect(() => {
-    if (!guestIntroVisible || guestIntroClosing) return undefined
-    const element = introRef.current
-    if (!element) return undefined
-
-    const onWheel = (event: WheelEvent) => {
-      if (event.deltaY > 0) {
-        event.preventDefault()
-        revealInvitation()
-      }
-    }
-    const onTouchStart = (event: TouchEvent) => {
-      touchStartY.current = event.touches[0]?.clientY ?? 0
-    }
-    const onTouchMove = (event: TouchEvent) => {
-      const delta = touchStartY.current - (event.touches[0]?.clientY ?? touchStartY.current)
-      if (delta > 18) revealInvitation()
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (['ArrowDown', 'PageDown', 'Space'].includes(event.code)) {
-        event.preventDefault()
-        revealInvitation()
-      }
-    }
-
-    element.addEventListener('wheel', onWheel, { passive: false })
-    element.addEventListener('touchstart', onTouchStart, { passive: true })
-    element.addEventListener('touchmove', onTouchMove, { passive: true })
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      element.removeEventListener('wheel', onWheel)
-      element.removeEventListener('touchstart', onTouchStart)
-      element.removeEventListener('touchmove', onTouchMove)
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [guestIntroVisible, guestIntroClosing, revealInvitation])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -197,7 +159,7 @@ function App() {
     <div className={`site-shell ${guestIntroShellClass}`} id="top">
       {!guestIntroVisible && <a className="skip-link" href="#main">К содержанию</a>}
       <header className={`site-header ${scrolled || menuOpen ? 'site-header--paper' : ''} ${guestIntroVisible ? (guestIntroClosing ? 'site-header--reveal' : 'site-header--hidden') : ''}`}>
-        <a className="monogram" href="#top" onClick={(event) => scrollToSection(event, 'top')} aria-label="В начало приглашения">AP</a>
+        <a className="monogram" href="#top" onClick={(event) => scrollToSection(event, 'top')} aria-label="В начало приглашения">АП</a>
         <nav className="desktop-nav" aria-label="Навигация по приглашению">
           {navigation.map((item) => (
             <a key={item.id} href={`#${item.id}`} onClick={(event) => scrollToSection(event, item.id)}>{item.label}</a>
@@ -224,17 +186,7 @@ function App() {
       </header>
 
       {guestIntroVisible && invitation && (
-        <div ref={introRef} className="guest-intro" aria-label="Персональное приветствие" aria-hidden={guestIntroClosing}>
-          <LaceBand className="guest-intro__decor guest-intro__lace guest-intro__lace--top" />
-          <LaceBand className="guest-intro__decor guest-intro__lace guest-intro__lace--bottom" />
-          <BotanicalBranch className="guest-intro__decor guest-intro__branch guest-intro__branch--left" />
-          <BotanicalBranch className="guest-intro__decor guest-intro__branch guest-intro__branch--right" flip />
-          <div className="guest-intro__message">
-            <p className="guest-intro__address">{invitation.address}</p>
-            <p className="guest-intro__names">{invitation.names.join(' и ')}</p>
-            <p className="guest-intro__invite">Приглашаем вас на свадьбу</p>
-          </div>
-        </div>
+        <GuestGreeting invitation={invitation} closing={guestIntroClosing} onReveal={revealInvitation} />
       )}
 
       <main id="main" inert={guestIntroVisible}>

@@ -56,20 +56,18 @@ export const contacts = [
 
 // Одна запись = одно приглашение. В names и seats может быть один или два человека.
 export const invitations: Invitation[] = [
-  { slug: 'anton', names: ['Антон'], seats: [1], address: 'Дорогой', greeting: 'Дорогой Антон!' },
-  { slug: 'maria', names: ['Мария'], seats: [2], address: 'Дорогая', greeting: 'Дорогая Крестная!' },
-  { slug: 'evgeniy-i-kristina', names: ['Евгений', 'Кристина'], seats: [3, 4], address: 'Дорогие', greeting: 'Дорогие Евгений и Кристина!' },
-  { slug: 'anna-i-dmitry', names: ['Анна', 'Дмитрий'], seats: [5, 6], address: 'Дорогие', greeting: 'Дорогие Анна и Дмитрий!' },
-  { slug: 'sveta', names: ['Света'], seats: [7], address: 'Дорогая', greeting: 'Дорогая Мама!' },
-  { slug: 'vasiliy', names: ['Папа (н)'], seats: [8], address: 'Дорогой', greeting: 'Дорогой Папа!' },
-  { slug: 'ksenia-i-kirill', names: ['Ксения', 'Кирилл'], seats: [9, 10], address: 'Дорогие', greeting: 'Дорогие Ксения и Кирилл!' },
-  { slug: 'melania-i-alexander', names: ['Меланий', 'Александр'], seats: [11, 12], address: 'Дорогие', greeting: 'Дорогие Мелания и Александр!' },
-  { slug: 'irina-i-andrey', names: ['Мама (ж)', 'Папа (ж)'], seats: [13, 14], address: 'Дорогие', greeting: 'Дорогие Мама и Папа!' },
-  { slug: 'nukolay-i-julia', names: ['Дедушка (н)', 'Бабушка (н)'], seats: [15, 16], address: 'Дорогие', greeting: 'Дорогой Бабушка и Дедушка!' },
-  { slug: 'anna', names: ['Анна'], seats: [17], address: 'Дорогая', greeting: 'Дорогая Анна!' },
-  { slug: 'igor', names: ['Игорь'], seats: [18], address: 'Дорогой', greeting: 'Дорогой Игорь!' },
-  { slug: 'galina', names: ['Бабушка (ж)'], seats: [19], address: 'Дорогая', greeting: 'Дорогая Бабушка!' },
-  { slug: 'olga', names: ['Ольга'], seats: [20], address: 'Дорогая', greeting: 'Дорогой Ольга!' },
+  { slug: 'vasiliy-i-anton', names: ['Василий', 'Антон'], seats: [1, 2], address: 'Дорогие', greeting: 'Папа и Антон' },
+  { slug: 'maria', names: ['Мария'], seats: [3], address: 'Дорогая', greeting: 'Крестная!' },
+  { slug: 'evgeniy-i-kristina', names: ['Евгений', 'Кристина'], seats: [4, 5], address: 'Дорогие', greeting: 'Евгений и Кристина' },
+  { slug: 'anna-i-dmitry', names: ['Анна', 'Дмитрий'], seats: [6, 7], address: 'Дорогие', greeting: 'Анна и Дмитрий' },
+  { slug: 'sveta', names: ['Светлана'], seats: [8], address: 'Дорогая', greeting: 'Мама' },
+  { slug: 'ksenia-i-kirill', names: ['Ксения', 'Кирилл'], seats: [9, 10], address: 'Дорогие', greeting: 'Ксения и Кирилл' },
+  { slug: 'melania-i-alexander', names: ['Меланий', 'Александр'], seats: [11, 12], address: 'Дорогие', greeting: 'Мелания и Александр' },
+  { slug: 'irina-i-andrey', names: ['Ирина', 'Андрей'], seats: [13, 14], address: 'Дорогие', greeting: 'Мама и Папа' },
+  { slug: 'nukolay-i-julia', names: ['Николай', 'Юлия'], seats: [15, 16], address: 'Дорогие', greeting: 'Бабушка и Дедушка' },
+  { slug: 'anna-i-olga', names: ['Анна', 'Ольга'], seats: [17, 18], address: 'Дорогие', greeting: 'Анна и Ольга' },
+  { slug: 'igor', names: ['Игорь'], seats: [19], address: 'Дорогой', greeting: 'Игорь' },
+  { slug: 'galina', names: ['Галина'], seats: [20], address: 'Дорогая', greeting: 'Бабушка' },
 ]
 
 export const guestBySeat = new Map<number, string>(

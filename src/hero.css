@@ -1,0 +1,169 @@
+/* ==== Главный экран: лёгкая воздушная стилистика, как в приветствии ==== */
+
+/* Фон: едва заметная тёплая подложка и мягкие размытые пятна света */
+
+.hero {
+  background: radial-gradient(120% 90% at 50% 15%, #fffdf9 0%, #fbf4ec 55%, #f5e9e0 100%);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmin 42vmin at 86% 10%, rgba(214, 176, 158, 0.26), transparent 70%),
+    radial-gradient(46vmin 46vmin at 6% 88%, rgba(197, 181, 160, 0.22), transparent 70%);
+  filter: blur(50px);
+  animation: hero-drift 16s ease-in-out infinite alternate;
+}
+
+/* Кружева и ветки — вполнакета, чтобы не спорили с именами */
+
+.hero__lace {
+  opacity: 0.16;
+}
+
+.hero__branch {
+  opacity: 0.22;
+}
+
+/* Овальный медальон — бледный и строго по центру экрана */
+
+.hero__name-wrap {
+  position: static;
+}
+
+.hero__medallion {
+  opacity: 0.07;
+}
+
+.hero__medallion.hero__enter {
+  animation-name: medallion-enter-soft;
+}
+
+@keyframes medallion-enter-soft {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+  to {
+    opacity: 0.07;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Имена: утончённая антиква вместо тяжёлого скрипта, ровно по центру */
+
+.hero__names {
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(62px, 13vw, 112px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.02;
+  color: #4c4038;
+}
+
+.hero__name--first {
+  left: 0;
+}
+
+.hero__name--second {
+  left: 0;
+}
+
+.hero__ampersand {
+  margin: 4px 0;
+  font-family: var(--font-great);
+  font-size: 0.46em;
+  line-height: 0.9;
+  color: rgba(76, 64, 56, 0.55);
+}
+
+/* Дата и день недели — мягче, воздушнее */
+
+.hero__date {
+  margin-top: 26px;
+  font-size: 26px;
+  letter-spacing: 0.14em;
+  color: rgba(76, 64, 56, 0.82);
+}
+
+.hero__date i {
+  background: rgba(76, 64, 56, 0.35);
+  opacity: 1;
+}
+
+.hero__weekday {
+  margin-top: 10px;
+  letter-spacing: 0.34em;
+  color: rgba(76, 64, 56, 0.55);
+}
+
+/* Кнопка — парящая, как в приветствии: матовое стекло, мягкая тень */
+
+.hero__cta {
+  min-height: 50px;
+  margin-top: 30px;
+  padding: 0 32px;
+  border: 1px solid rgba(76, 64, 56, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  color: #4c4038;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 28px rgba(96, 74, 60, 0.13);
+  transition:
+    background 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.hero__cta:hover {
+  border-color: rgba(76, 64, 56, 0.5);
+  background: rgba(255, 255, 255, 0.85);
+  color: #4c4038;
+  box-shadow: 0 16px 38px rgba(96, 74, 60, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Плавное появление с лёгким размытием, как в приветствии */
+
+.hero__enter {
+  animation: hero-enter-soft 900ms cubic-bezier(0.22, 0.7, 0.28, 1) both;
+}
+
+@keyframes hero-enter-soft {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Медленное дыхание фоновых пятен */
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3vmin, 2vmin, 0) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+}
