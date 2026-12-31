@@ -15,6 +15,7 @@ export type LocationInfo = {
   mapQuery: string
   note: string
   isDemo: boolean
+  announced: boolean
 }
 
 export const wedding = {
@@ -36,22 +37,19 @@ export const locations: LocationInfo[] = [
     mapQuery: 'Минск, просп. Газеты Правда, 29',
     note: 'Просьба прийти за 15 минут — начало ровно в 10:20.',
     isDemo: false,
+    announced: true,
   },
   {
     id: 'restaurant',
     time: '17:00',
     kind: 'Праздничный ужин',
     name: 'Ресторан',
-    address: 'Минск, ул. Маяковского, 115',
-    mapQuery: 'Минск, ул. Маяковского, 115',
-    note: 'Встречаемся у входа в ресторан в 17:00.',
+    address: '',
+    mapQuery: '',
+    note: 'Место ресторана объявим чуть позже. Встречаемся у входа в 17:00.',
     isDemo: false,
+    announced: false,
   },
-]
-
-export const contacts = [
-  { name: 'Павел', role: 'жених', phone: '+375293970322', display: '+375 (29) 397-03-22' },
-  { name: 'Анастасия', role: 'невеста', phone: '+375296410028', display: '+375 (29) 641-00-28' },
 ]
 
 // Одна запись = одно приглашение. В names и seats может быть один или два человека.
@@ -77,9 +75,9 @@ export const guestBySeat = new Map<number, string>(
 )
 
 export const dressColors = [
-  { name: 'Айвори', value: '#F6E6D9', text: '#3C422E' },
-  { name: 'Шалфей', value: '#9FCD7A', text: '#3C422E' },
-  { name: 'Олива', value: '#3C422E', text: '#FFF4EC' },
-  { name: 'Пудровый', value: '#E9C4B4', text: '#3C422E' },
-  { name: 'Золотой акцент', value: '#FBD535', text: '#3C422E' },
+  { name: 'Олива', value: '#525834', image: 'images/dress/couple-olive.webp' },
+  { name: 'Шоколад', value: '#543A2D', image: 'images/dress/couple-chocolate.webp' },
+  { name: 'Сливочный', value: '#F2E7B1', image: 'images/dress/couple-cream.webp' },
+  { name: 'Голубой', value: '#C8D8E7', image: 'images/dress/couple-blue.webp' },
+  { name: 'Пыльная роза', value: '#D5A3A4', image: 'images/dress/couple-rose.webp' },
 ]

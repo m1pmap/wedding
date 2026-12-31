@@ -7,8 +7,23 @@ type SeatingChartProps = {
   guestNames: string[]
 }
 
+function pluralGuests(count: number) {
+  const mod100 = count % 100
+  const mod10 = count % 10
+  if (mod10 === 1 && mod100 !== 11) return 'гость'
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'гостя'
+  return 'гостей'
+}
+
+export { pluralGuests }
+
 export function SeatingChart({ assignedSeats, guestNames }: SeatingChartProps) {
   const [selectedSeat, setSelectedSeat] = useState<number | null>(assignedSeats[0] ?? null)
+
+  const totalSeats = Math.max(0, ...guestBySeat.keys())
+  const leftCount = Math.ceil(totalSeats / 2)
+  const leftSeats = Array.from({ length: leftCount }, (_, index) => index + 1)
+  const rightSeats = Array.from({ length: totalSeats - leftCount }, (_, index) => leftCount + index + 1)
 
   const renderSeat = (seat: number, side: 'left' | 'right') => {
     const name = guestBySeat.get(seat) || 'Гость'
@@ -55,7 +70,7 @@ export function SeatingChart({ assignedSeats, guestNames }: SeatingChartProps) {
         <span><i className="legend__chair" /> другие гости</span>
       </div>
 
-      <div className="seating__chart" aria-label="Т-образная рассадка на 20 человек">
+      <div className="seating__chart" aria-label={`Т-образная рассадка на ${totalSeats} ${pluralGuests(totalSeats)}`}>
         <div className="couple-table">
           <div className="couple-table__seats">
             <div className="couple-seat"><span>{wedding.bride}</span><i>А</i></div>
@@ -68,16 +83,16 @@ export function SeatingChart({ assignedSeats, guestNames }: SeatingChartProps) {
         </div>
 
         <div className="main-table">
-          <div className="main-table__side">
-            {Array.from({ length: 9 }, (_, index) => renderSeat(index + 1, 'left'))}
+          <div className="main-table__side" style={{ gridTemplateRows: `repeat(${leftSeats.length}, minmax(48px, auto))` }}>
+            {leftSeats.map((seat) => renderSeat(seat, 'left'))}
           </div>
           <div className="main-table__top">
-            <span>18 гостей</span>
+            <span>{totalSeats} {pluralGuests(totalSeats)}</span>
             <i />
             <span>один большой стол</span>
           </div>
-          <div className="main-table__side">
-            {Array.from({ length: 9 }, (_, index) => renderSeat(index + 10, 'right'))}
+          <div className="main-table__side" style={{ gridTemplateRows: `repeat(${rightSeats.length}, minmax(48px, auto))` }}>
+            {rightSeats.map((seat) => renderSeat(seat, 'right'))}
           </div>
         </div>
       </div>

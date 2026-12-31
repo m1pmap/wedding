@@ -2,21 +2,21 @@ import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import {
   ArrowDown,
   Camera,
+  Check,
   Church,
   Clock3,
   Heart,
   Menu,
   Navigation,
-  Phone,
-  Shirt,
+  Send,
   Sparkles,
   UtensilsCrossed,
   X,
 } from 'lucide-react'
-import { BotanicalBranch, FineDivider, LaceBand, LaceMedallion, MapSketch } from './components/Ornaments'
-import { SeatingChart } from './components/SeatingChart'
+import { BotanicalBranch, FineDivider, LaceBand, MapSketch } from './components/Ornaments'
+import { SeatingChart, pluralGuests } from './components/SeatingChart'
 import { GuestGreeting } from './components/GuestGreeting'
-import { contacts, dressColors, locations, wedding } from './data/wedding'
+import { dressColors, guestBySeat, locations, wedding } from './data/wedding'
 import { useCountdown } from './hooks/useCountdown'
 import { useGuestInvitation } from './hooks/useGuestInvitation'
 import './App.css'
@@ -31,9 +31,9 @@ const navigation = [
 
 const schedule = [
   {
-    time: '10:20',
+    time: '10:40',
     title: 'Роспись',
-    text: 'Роспись пройдёт в ЗАГСе. Лучше прийти на 15 минут раньше, чтобы спокойно занять места.',
+    text: 'Роспись пройдёт в ЗАГСе. Лучше прийти на 20 минут раньше, чтобы спокойно занять места.',
     icon: Heart,
   },
   {
@@ -51,13 +51,23 @@ const schedule = [
   {
     time: '17:00',
     title: 'Встреча у ресторана',
-    text: 'В 17:00 ждём вас у ресторана на улице Маяковского. Дальше — ужин, разговоры и танцы.',
+    text: 'В 17:00 ждём вас у ресторана — адрес объявим чуть позже. Дальше — ужин, разговоры и танцы.',
     icon: UtensilsCrossed,
   },
 ]
 
+const TELEGRAM_URL = 'https://t.me/+W70TocF3aKtjMzRi'
+
 function pad(value: number) {
   return String(value).padStart(2, '0')
+}
+
+function swatchInk(value: string) {
+  const n = parseInt(value.slice(1), 16)
+  const r = (n >> 16) & 255
+  const g = (n >> 8) & 255
+  const b = n & 255
+  return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? '#4c4038' : '#F2E7B1'
 }
 
 function openYandexMaps(event: MouseEvent<HTMLAnchorElement>, query: string) {
@@ -88,6 +98,7 @@ function App() {
   const countdown = useCountdown()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [dressIndex, setDressIndex] = useState(0)
   const invitationKey = invitation?.slug || ''
   const [guestIntroState, setGuestIntroState] = useState({
     key: invitationKey,
@@ -165,7 +176,7 @@ function App() {
             <a key={item.id} href={`#${item.id}`} onClick={(event) => scrollToSection(event, item.id)}>{item.label}</a>
           ))}
         </nav>
-        <a className="header-rsvp" href="#contacts" onClick={(event) => scrollToSection(event, 'contacts')}>Контакты</a>
+        <a className="header-rsvp" href={TELEGRAM_URL} target="_blank" rel="noreferrer">Telegram</a>
         <button
           className="menu-toggle"
           type="button"
@@ -180,7 +191,7 @@ function App() {
             {navigation.map((item) => (
               <a key={item.id} href={`#${item.id}`} onClick={(event) => scrollToSection(event, item.id)}>{item.label}</a>
             ))}
-            <a href="#contacts" onClick={(event) => scrollToSection(event, 'contacts')}>Позвонить нам</a>
+            <a href={TELEGRAM_URL} target="_blank" rel="noreferrer">Наш Telegram-канал</a>
           </nav>
         )}
       </header>
@@ -191,10 +202,15 @@ function App() {
 
       <main id="main" inert={guestIntroVisible}>
         <section className="hero" id="couple" aria-labelledby="hero-title">
-          <LaceBand className="hero__lace hero__lace--top" />
+          <div className="hero__petals" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
           <div className="hero__content">
             <div className="hero__name-wrap">
-              <LaceMedallion className="hero__medallion hero__enter hero__enter--2" />
               <h1 id="hero-title" className="hero__names">
                 <span className="hero__name hero__name--first hero__enter hero__enter--3">Анастасия</span>
                 <span className="hero__ampersand hero__enter hero__enter--4">&</span>
@@ -212,15 +228,12 @@ function App() {
               Подробнее <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
-          <BotanicalBranch className="hero__branch hero__branch--left" />
-          <BotanicalBranch className="hero__branch hero__branch--right" flip />
-          <LaceBand className="hero__lace hero__lace--bottom" />
         </section>
 
         <section className="section date-section" id="date">
           <div className="section__inner date-layout" data-reveal>
             <div className="date-layout__copy">
-              <p>Мы будем рады видеть вас рядом в этот день. Пожалуйста, сообщите о своём решении по телефону — наши контакты внизу страницы.</p>
+              <p>Мы будем рады видеть вас рядом в этот день. Пожалуйста, сообщите о своём решении — ссылка на наш Telegram-канал внизу страницы.</p>
             </div>
             <div className="countdown-wrap">
               <p className="countdown-wrap__label">До свадьбы осталось</p>
@@ -302,17 +315,25 @@ function App() {
                       <span>{location.kind}</span>
                       <strong>{location.time}</strong>
                     </div>
-                    <a className="place__map" href={mapsUrl} target="_blank" rel="noreferrer" onClick={mapClick} aria-label={`${location.name}: открыть в Яндекс Картах`}>
-                      <MapSketch variant={location.id} />
-                    </a>
+                    {location.announced ? (
+                      <a className="place__map" href={mapsUrl} target="_blank" rel="noreferrer" onClick={mapClick} aria-label={`${location.name}: открыть в Яндекс Картах`}>
+                        <MapSketch variant={location.id} />
+                      </a>
+                    ) : (
+                      <div className="place__map place__map--soon" aria-hidden="true">
+                        <span>Скоро</span>
+                      </div>
+                    )}
                     <div className="place__info">
                       <div>
                         <h3>{location.name}</h3>
                         <p>{location.address}</p>
                       </div>
-                      <a className="round-link" href={mapsUrl} target="_blank" rel="noreferrer" onClick={mapClick} aria-label={`Построить маршрут: ${location.name}`}>
-                        <Navigation size={20} strokeWidth={1.4} aria-hidden="true" />
-                      </a>
+                      {location.announced && (
+                        <a className="round-link" href={mapsUrl} target="_blank" rel="noreferrer" onClick={mapClick} aria-label={`Построить маршрут: ${location.name}`}>
+                          <Navigation size={20} strokeWidth={1.4} aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                     <p className="place__note"><Clock3 size={15} aria-hidden="true" />{location.note}</p>
                     {index === 0 && <BotanicalBranch className="place__branch" />}
@@ -325,16 +346,37 @@ function App() {
 
         <section className="section dress-section" id="dress">
           <div className="section__inner dress-layout" data-reveal>
-            <div className="dress-layout__visual" aria-label="Палитра дресс-кода">
-              <div className="dress-layout__rings"><span /><span /></div>
-              <Shirt className="dress-layout__icon" size={44} strokeWidth={1} aria-hidden="true" />
-              <div className="palette">
+            <div className="dress-layout__visual">
+              <div className="dress-photo">
                 {dressColors.map((color, index) => (
-                  <div className={`palette__color palette__color--${index + 1}`} key={color.name} style={{ backgroundColor: color.value, color: color.text }}>
-                    <span>{color.name}</span>
-                  </div>
+                  <img
+                    key={color.name}
+                    className={`dress-photo__img ${index === dressIndex ? 'is-active' : ''}`}
+                    src={color.image}
+                    alt={`Акварельная пара в образе цвета «${color.name}»`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    draggable={false}
+                  />
                 ))}
               </div>
+              <div className="dress-picker" role="group" aria-label="Выбор цвета дресс-кода">
+                {dressColors.map((color, index) => (
+                  <button
+                    key={color.name}
+                    type="button"
+                    className={`dress-swatch ${index === dressIndex ? 'dress-swatch--active' : ''}`}
+                    style={{ backgroundColor: color.value, color: swatchInk(color.value) }}
+                    onClick={() => setDressIndex(index)}
+                    aria-pressed={index === dressIndex}
+                    aria-label={color.name}
+                  >
+                    <span className="dress-swatch__check" aria-hidden="true">
+                      <Check size={15} strokeWidth={2.6} />
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p className="dress-picker__name" aria-live="polite">{dressColors[dressIndex].name}</p>
             </div>
             <div className="dress-layout__copy">
               <h2 className="module-title">Дресс-код</h2>
@@ -349,7 +391,7 @@ function App() {
           <div className="section__inner">
             <div className="section-heading" data-reveal>
               <h2 className="module-title">Рассадка</h2>
-              <p>{invitation ? 'Ваши места уже отмечены. Нажмите на любой номер, чтобы посмотреть всю рассадку.' : 'Один общий стол на 18 гостей и небольшой отдельный стол для нас двоих.'}</p>
+              <p>{invitation ? 'Ваши места уже отмечены. Нажмите на любой номер, чтобы посмотреть всю рассадку.' : `Один общий стол на ${guestBySeat.size} ${pluralGuests(guestBySeat.size)} и небольшой отдельный стол для нас двоих.`}</p>
             </div>
             <div data-reveal>
               <SeatingChart key={invitation?.slug || 'general'} assignedSeats={assignedSeats} guestNames={invitation?.names || []} />
@@ -357,23 +399,21 @@ function App() {
           </div>
         </section>
 
-        <section className="section contacts-section" id="contacts">
+        <section className="section contacts-section" id="telegram">
           <div className="section__inner contacts-layout" data-reveal>
             <div className="section-heading">
-              <h2 className="module-title">Контакты</h2>
-              <p>Чтобы подтвердить присутствие или задать вопрос, позвоните нам. Если не ответим сразу — перезвоним.</p>
+              <h2 className="module-title">Мы в Telegram</h2>
+              <p>Чтобы подтвердить присутствие или задать вопрос, напишите нам в канал. Там же будем публиковать новости и детали.</p>
             </div>
             <div className="contacts__list">
-              {contacts.map((contact) => (
-                <a className="contact" href={`tel:${contact.phone}`} key={contact.phone} aria-label={`Позвонить: ${contact.name}, ${contact.display}`}>
-                  <Phone size={25} strokeWidth={1.3} aria-hidden="true" />
-                  <span className="contact__text">
-                    <span className="contact__name">{contact.name} · {contact.role}</span>
-                    <strong>{contact.display}</strong>
-                  </span>
-                  <span className="contact__action">Позвонить</span>
-                </a>
-              ))}
+              <a className="contact" href={TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Открыть наш Telegram-канал">
+                <Send size={25} strokeWidth={1.3} aria-hidden="true" />
+                <span className="contact__text">
+                  <span className="contact__name">Наш канал · Анастасия и Павел</span>
+                  <strong>Открыть Telegram</strong>
+                </span>
+                <span className="contact__action">Открыть</span>
+              </a>
             </div>
           </div>
         </section>
